@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Laboratory Sample Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="brand">Laboratory Sample Register</span>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('add_sample') }}">Add Sample</a>
+      <a href="{{ url_for('list_samples') }}">Sample List</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Welcome</h1>
+    <p class="subtitle">Track lab samples end to end and flag ones likely to be delayed.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-value">{{ total }}</span>
+        <span class="stat-label">Total samples</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ pending }}</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ processing }}</span>
+        <span class="stat-label">Processing</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ completed }}</span>
+        <span class="stat-label">Completed</span>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{{ url_for('add_sample') }}">Add a sample</a>
+      <a class="btn" href="{{ url_for('list_samples') }}">View sample list</a>
+    </div>
+  </main>
+</body>
+</html>

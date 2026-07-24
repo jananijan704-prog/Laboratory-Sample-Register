@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Sample - Laboratory Sample Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="brand">Laboratory Sample Register</span>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('add_sample') }}" class="active">Add Sample</a>
+      <a href="{{ url_for('list_samples') }}">Sample List</a>
+    </div>
+  </nav>
+
+  <main class="container container-narrow">
+    <h1>Add sample</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-box">
+          {% for category, message in messages %}
+            <p class="flash {{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" class="form" id="add-sample-form">
+      <label for="patient_name">Patient name</label>
+      <input type="text" id="patient_name" name="patient_name" value="{{ form.get('patient_name', '') }}" placeholder="e.g. Ravi Kumar">
+
+      <label for="test_type">Test type</label>
+      <select id="test_type" name="test_type">
+        <option value="">Select a test type</option>
+        {% for t in ["CBC", "Blood Sugar", "Urine", "Blood Test", "Lipid Profile", "Thyroid"] %}
+          <option value="{{ t }}" {% if form.get('test_type') == t %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="collected_date">Collected date</label>
+      <input type="date" id="collected_date" name="collected_date" value="{{ form.get('collected_date', '') }}">
+
+      <label for="collected_by">Collected by</label>
+      <input type="text" id="collected_by" name="collected_by" value="{{ form.get('collected_by', '') }}" placeholder="Technician name">
+
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="">Select status</option>
+        {% for s in ["Pending", "Processing", "Completed"] %}
+          <option value="{{ s }}" {% if form.get('status') == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit" class="btn btn-primary">Save sample</button>
+    </form>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
