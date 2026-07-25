@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sample List - Laboratory Sample Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="brand">Laboratory Sample Register</span>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('add_sample') }}">Add Sample</a>
+      <a href="{{ url_for('list_samples') }}" class="active">Sample List</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Sample list</h1>
+
+    <form method="GET" class="filter-bar">
+      <input type="text" name="search" placeholder="Search by patient name" value="{{ search }}">
+      <select name="status">
+        <option value="">All statuses</option>
+        <option value="Pending" {% if status_filter == 'Pending' %}selected{% endif %}>Pending</option>
+        <option value="Processing" {% if status_filter == 'Processing' %}selected{% endif %}>Processing</option>
+        <option value="Completed" {% if status_filter == 'Completed' %}selected{% endif %}>Completed</option>
+      </select>
+      <button type="submit" class="btn">Apply</button>
+      {% if search or status_filter %}
+        <a href="{{ url_for('list_samples') }}" class="btn-link">Clear</a>
+      {% endif %}
+    </form>
+
+    {% if error %}
+      <p class="flash error">{{ error }}</p>
+    {% elif samples|length == 0 %}
+      <p class="empty-state">No records found.</p>
+    {% else %}
+      <p class="result-count">Displaying {{ total }} record{{ 's' if total != 1 else '' }}</p>
+      <table class="sample-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Test</th>
+            <th>Status</th>
+            <th>Pending days</th>
+            <th>AI prediction</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in samples %}
+          <tr>
+            <td>{{ s.sample_id }}</td>
+            <td>{{ s.patient_name }}</td>
+            <td>{{ s.test_type }}</td>
+            <td><span class="status-badge status-{{ s.status|lower }}">{{ s.status }}</span></td>
+            <td>{{ s.pending_days }}</td>
+            <td>
+              <span class="prediction-badge prediction-{{ s.prediction|lower|replace(' ', '-') }}">
+                {{ s.prediction }}
+              </span>
+              {% if s.confidence %}
+                <span class="confidence">({{ s.confidence }}%)</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
